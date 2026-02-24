@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime and composite no</title>
+    <link rel="icon" type="image/jpeg" href="icon.png">
+    <style>
+        body {
+            margin: 0;
+        }
+        .font1 {
+          font-family: "Alan Sans", sans-serif;
+          font-optical-sizing: auto;
+          font-weight: 500;
+          font-style: normal;
+        }
+        .center1 {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+
+        }
+        .box-1 {
+            width: 80%;
+            background: #ddded9;
+            border-radius: 15px;
+        }
+        .bt1 {
+            width: 100px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            transition: 0.5s;
+        }
+        .bt1:hover {
+            filter: brightness(80%);
+        }
+        .bt2 {
+            width: 50%;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            transition: 0.5s;
+        }
+        .bt2:hover {
+            filter: brightness(80%);
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="font1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
+<p style="font-size: 50px;font-weight: 800;text-align: center;transition: 0.5s;" onmouseover="this.style.fontSize='55px'" onmouseout="this.style.fontSize='50px';">Prime or composite no</p>
+<br><div class="center1">
+    <div class="box-1">
+        <h1 style="text-align: center;">Prime or composite no.</h1>
+        <div style="width: 100%;display: flex;justify-content: center;"><input type="number" style="width: 70%;height: 50px;border: none;border-radius: 10px;text-align: center;font-size: 20px;font-weight: 900;" placeholder="Enter your number" class="font1" id="inp1"></div>
+        <br>
+        <div style="width: 100%;display: flex;justify-content: center;"><button class="bt1 font1" onclick="enter1()">Enter</button></div><br>
+
+    </div>
+</div><br>
+<div class="center1">
+    <div class="box-1">
+        <h1 style="text-align: center;">Result:</h1>
+        <div style="width: 100%;display: flex;justify-content: center;"><div style="width: 80%;height: 0px;border: 2px black solid;"></div></div><br>
+        <h2 style="text-align: center;transition: 1s;" id="result1">No result yet..</h2>
+                <h1 style="text-align: center;">Factors of no(if not prime):</h1>
+        <div style="width: 100%;display: flex;justify-content: center;"><div style="width: 80%;height: 0px;border: 2px black solid;"></div></div><br>
+        <h2 style="text-align: center;" id="result2">No result</h2>
+        <div style="width: 100%;display: flex;justify-content: center;">
+            <div style="width: 80%;" id="fid1">
+                
+            </div>
+        </div>
+        <div style="width: 100%;display: flex;justify-content: center;">
+            <div style="width: 80%;display: flex;justify-content: space-between;display: none;" id="cbox1">
+                <button onclick="copy2()" class="bt2 font1">Copy only the factors</button>&nbsp;<button onclick="copy3()" class="bt2 font1">Copy with the equations</button>
+            </div>
+        </div><br>
+    </div>
+</div>
+<p style="font-size: 30px;text-align: center;">Made by <span style="background: linear-gradient(to right,rgb(126, 14, 164),rgb(4, 4, 146),rgb(19, 173, 216),green,yellow,orange,red);-webkit-background-clip: text;-webkit-text-fill-color: transparent;font-size: 40px;transition: 0.5s;text-align: center;" onmouseover="this.style.fontSize='45px'" onmouseout="this.style.fontSize='40px';">SRM</span></p>
+<input id="inpb1" value="" type="text" style="display:none;">
+<textarea id="inpb2" style="display: none;"></textarea>
+<script>
+    const rslt1 = document.getElementById("result1");
+    const rslt2 = document.getElementById("result2");
+    const fid = document.getElementById("fid1");
+    const inpb_1 = document.getElementById("inpb1");
+    const inpb_2 = document.getElementById("inpb2");
+    const cb1 = document.getElementById("cbox1");
+    var no = 0;
+    var poc = "none";
+    var factors = [];
+    var nof = 0;
+    var dis1 = 0;
+    function enter1() {
+        factors = []
+        poc = "none";
+        nof = 0;
+        no = document.getElementById("inp1").value;
+        /*
+        Things to look out for:
+        If no is either 1 or 0 or less than 0 then no is not valid
+        */
+       cb1.style.display="none";
+        fid.replaceChildren();
+       rslt2.innerHTML = "No result"
+        if(no==1 || no==0 || no<0) {//If no 0,1 or ess than 0
+            if(no==="") {
+                no = 0
+            }
+            rslt1.style.color = "black";
+            rslt1.innerHTML = no + " is neither prime nor composite. Please enter a valid no!"
+            
+            rslt1.style.color = "red";
+        }
+        else {
+            //First check if no if prime or composite
+            check1();
+            rslt1.style.color = "black";
+        }
+        function check1() {
+            for(var i = 2;i<no;i++) {
+                if(no%i==0) {
+                    factors.push(i);
+                    nof += 1;
+                }
+            }
+            if(nof == 0) {
+                prime()
+            }
+            else {
+                composite(nof)
+            }
+        }
+        function prime() {
+            rslt1.innerHTML = no + " is a prime no"
+        }
+        function composite(nof1) {
+            rslt1.innerHTML = no + " is a composite no";
+            showfactors();
+        }
+        function showfactors() {
+            cb1.style.display="flex";
+            rslt2.innerHTML = "Click on the factors to copy them!";
+            var f = 0;
+                const element1 = document.createElement("p");
+                element1.innerHTML = no + "*" + 1 + "=" + no;
+                element1.style.textAlign = "center";
+                element1.style.fontSize = "30px"
+                element1.style.transition = "1s";
+                element1.style.cursor = "pointer";
+                element1.onclick = function() {
+                    copy1(element1.innerHTML);
+                }
+                element1.onmouseover = function() {
+                    element1.style.fontSize = "40px";
+                }
+                element1.onmouseout = function() {
+                    element1.style.fontSize = "30px";
+                }
+                fid.appendChild(element1);
+            while(f < nof) {
+                const element1 = document.createElement("p");
+                element1.innerHTML = (no/factors[f]) + "*" + factors[f] + "=" + no;
+                element1.style.textAlign = "center";
+                element1.style.fontSize = "30px";
+                element1.style.transition = "1s";
+                element1.style.cursor = "pointer";        
+                element1.onmouseover = function() {
+                    element1.style.fontSize = "40px";
+                }
+                element1.onmouseout = function() {
+                    element1.style.fontSize = "30px";
+                }
+                element1.onclick = function() {
+                    copy1(element1.innerHTML);
+                }
+                fid.appendChild(element1);
+                f+=1;
+            }
+            fid.children[0].scrollIntoView({behavior:"smooth"});
+        }
+        function copy1(ttbc) {
+               inpb_1.value = ""
+               inpb_1.value = ttbc;
+                var copyText = inpb_1;
+
+
+                copyText.select();
+                copyText.setSelectionRange(0, 99999); // For mobile devices
+
+
+                navigator.clipboard.writeText(copyText.value);
+
+
+                alert("Copied the factor equation: " + copyText.value);
+        }
+    }
+    function copy2() {
+                    inpb_1.value = ""
+                    inpb_1.value += 1 + ","
+                    for(var i = 0;i<factors.length;i++) {
+                        if(i===factors.length-1) {
+                            inpb_1.value += factors[i] 
+                        }
+                        else {
+                            inpb_1.value += factors[i] + "," 
+                        }
+                        
+                    } 
+                var copyText = inpb_1;
+
+
+                copyText.select();
+                copyText.setSelectionRange(0, 99999); // For mobile devices
+
+
+                navigator.clipboard.writeText(copyText.value);
+
+
+                alert("Copied the factor equation: " + copyText.value);
+        }
+        function copy3() {
+                    inpb_2.value = ""
+                    inpb_2.value += fid.children[0].innerHTML + "\n";
+                    for(var i = 1;i<fid.children.length;i++) {
+                        inpb_2.value += fid.children[i].innerHTML + "\n"
+                    } 
+                    var copyText = inpb_2;
+
+
+                copyText.select();
+                copyText.setSelectionRange(0, 99999); // For mobile devices
+
+
+                navigator.clipboard.writeText(copyText.value);
+
+
+                alert("Copied the factor equation: " + copyText.value);
+        } 
+</script>
+</body>
+</html>
